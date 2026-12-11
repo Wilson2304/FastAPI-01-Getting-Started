@@ -20,7 +20,7 @@ class User(Base):
         default=None,
     )
 
-    posts: Mapped[list[Post]] = relationship(back_populates="author") # Defines relationship, in this case one (User) to many (list[Post]). back_populate links User class to author field in Post class
+    posts: Mapped[list[Post]] = relationship(back_populates="author", cascade="all, delete-orphan") # Defines relationship, in this case one (User) to many (list[Post]). back_populate links User class to author field in Post class
 
     @property
     def image_path(self) -> str: # Get full image filepath as image_path depending on whether image_file is set.
